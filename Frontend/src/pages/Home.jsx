@@ -2,6 +2,12 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
 import ProductCard from '../components/ProductCard';
+import LazyVideo from '../components/LazyVideo';
+import featurePoster from '../assets/posters/feature.webp';
+import aboutUsPoster from '../assets/posters/about1.webp';
+import contactUsPoster from '../assets/posters/about2.webp';
+import shippingPoster from '../assets/posters/about6.webp';
+import supportCenterPoster from '../assets/posters/about5.webp';
 import api from '../api';
 import productsData from '../data/products'; // fallback + instant first paint
 import { sortIphonesFirst } from '../utils/sortProducts';
@@ -24,10 +30,10 @@ const HERO_SLIDES = 2;
 const HERO_SLIDE_MS = 5000; // how long each hero slide stays on screen
 
 const exploreCards = [
-  { title: 'About Us', video: aboutUsVideo },
-  { title: 'Contact Us', video: contactUsVideo },
-  { title: 'Shipping', video: shippingVideo },
-  { title: 'Support Center', video: supportCenterVideo },
+  { title: 'About Us', video: aboutUsVideo, poster: aboutUsPoster },
+  { title: 'Contact Us', video: contactUsVideo, poster: contactUsPoster },
+  { title: 'Shipping', video: shippingVideo, poster: shippingPoster },
+  { title: 'Support Center', video: supportCenterVideo, poster: supportCenterPoster },
 ];
 
 // One edge-to-edge row of photos under the feature video.
@@ -211,13 +217,9 @@ const Home = () => {
         <div className="max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-4 gap-12 items-center">
           {/* Video (3/4 on large screens) */}
           <div className="lg:col-span-3 rounded-2xl overflow-hidden shadow-2xl">
-            <video
-              preload="metadata"
+            <LazyVideo
               src={featureVideo}
-              autoPlay
-              muted
-              loop
-              playsInline
+              poster={featurePoster}
               className="w-full min-h-[280px] h-auto object-cover"
             />
           </div>
@@ -429,13 +431,9 @@ const Home = () => {
                 key={card.title}
                 className="relative rounded-2xl overflow-hidden shadow-xl aspect-[9/16]"
               >
-                <video
-                  preload="metadata"
+                <LazyVideo
                   src={card.video}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
+                  poster={card.poster}
                   className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
