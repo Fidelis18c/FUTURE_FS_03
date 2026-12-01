@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
+import PromoBanner from '../components/PromoBanner';
 import ProductCard from '../components/ProductCard';
 import LazyVideo from '../components/LazyVideo';
 import featurePoster from '../assets/posters/feature.webp';
@@ -398,6 +399,8 @@ const Home = () => {
         </div>
       </section>
 
+
+      <PromoBanner />
 
       {/* ── PHONE SHOWCASE HERO (below products) ── */}
       <Hero />
