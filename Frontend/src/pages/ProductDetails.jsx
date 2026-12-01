@@ -3,11 +3,13 @@ import { useParams, useLocation } from 'react-router-dom';
 import productsData from '../data/products'; // fallback
 import api from '../api';
 import { useCart } from '../context/CartContext';
-import { Minus, Plus, ShoppingCart, Shield, Truck, RefreshCw } from 'lucide-react';
+import { Minus, Plus, ShoppingCart } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProductCard from '../components/ProductCard';
 import { openWhatsAppOrder } from '../utils/whatsapp';
+import { findStatic, getProductImage, withLocalProducts } from '../utils/catalog';
+import { onlyCurrentPhones } from '../utils/phoneLineup';
 
 const ProductDetails = () => {
   const { slug } = useParams();
@@ -24,19 +26,30 @@ const ProductDetails = () => {
   useEffect(() => {
     const fetch = async () => {
       setLoading(true);
+      setSelectedVariant(null); // don't carry a price over from the previous product
       try {
         const { data } = await api.get(`/products/${slug}`);
         if (data) {
           setProduct(data);
           // Set default variant (first one)
           if (data.variants && data.variants.length > 0) {
-            setSelectedVariant(data.variants[0]);
-            setSelectedColor(data.variants[0].attributes?.color || '');
-            setSelectedStorage(data.variants[0].attributes?.storage || '');
+            // Open on the color/storage picked on the card, if any
+            const params = new URLSearchParams(location.search);
+            const first =
+              data.variants.find(
+                (v) =>
+                  v.attributes?.color === params.get('color') &&
+                  (!params.get('storage') || v.attributes?.storage === params.get('storage'))
+              ) || data.variants[0];
+            setSelectedVariant(first);
+            setSelectedColor(first.attributes?.color || '');
+            setSelectedStorage(first.attributes?.storage || '');
           }
           // Fetch related products
-          const rel = await api.get('/products', { params: { category: data.category_name, limit: 5 } });
-          setRelatedProducts((rel.data || []).filter((p) => p.id !== data.id).slice(0, 4));
+          const rel = await api.get('/products', { params: { category: data.category_name, limit: 100 } });
+          const list = withLocalProducts(rel.data || [], String(data.category_name).toLowerCase());
+          const shown = String(data.category_name).toLowerCase() === 'phones' ? onlyCurrentPhones(list) : list;
+          setRelatedProducts(shown.filter((p) => p.id !== data.id).slice(0, 4));
         }
       } catch {
         // Fallback to static data
@@ -52,7 +65,8 @@ const ProductDetails = () => {
             params.get('storage') ||
             foundProduct.storage?.[0] || ''
           );
-          const related = productsData
+          const pool = foundProduct.category === 'phones' ? onlyCurrentPhones(productsData) : productsData;
+          const related = pool
             .filter((p) => p.category === foundProduct.category && p.id !== foundProduct.id)
             .slice(0, 4);
           setRelatedProducts(related);
@@ -67,9 +81,9 @@ const ProductDetails = () => {
 
   // When user picks a color or storage, find matching variant
   const handleVariantSelect = (attr, value) => {
-    if (!product?.variants) return;
     if (attr === 'color') setSelectedColor(value);
     if (attr === 'storage') setSelectedStorage(value);
+    if (!product?.variants) return;
     const newColor = attr === 'color' ? value : selectedColor;
     const newStorage = attr === 'storage' ? value : selectedStorage;
     const match = product.variants.find(
@@ -98,23 +112,17 @@ const ProductDetails = () => {
 
   if (!product) return <div className="py-20 text-center text-black">Product not found.</div>;
 
-  // Resolve static match for images/data fallback
-  const staticMatch = productsData.find(
-    (p) => p.slug === product.slug || p.name?.toLowerCase() === product.name?.toLowerCase()
-  );
+  const staticMatch = findStatic(product);
 
   // Resolve current price and image
   const currentPrice = selectedVariant?.price
     ? parseFloat(selectedVariant.price)
     : product.variantData?.[selectedColor]?.prices?.[selectedStorage] || staticMatch?.price || product.price || 0;
 
-  const currentImage =
-    selectedVariant?.image_url ||
-    product.variantData?.[selectedColor]?.image ||
-    product.image ||
-    staticMatch?.variantData?.[selectedColor]?.image ||
-    staticMatch?.image ||
-    '/HSMOBILESTORElogo.webp';
+  const currentImage = getProductImage(
+    { ...product, image: selectedVariant?.image_url || product.image },
+    selectedColor
+  );
 
   // Derive colors and storages from variants if available
   const variantColors = product.variants
@@ -126,17 +134,17 @@ const ProductDetails = () => {
 
   return (
     <div className="bg-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 pt-6 pb-12 md:py-12">
+      <div className="max-w-[90rem] mx-auto px-6 md:px-10 lg:px-12 pt-20 pb-12 md:pt-32 md:pb-6">
         {/* Mobile-only: name above image */}
         <div className="block lg:hidden mb-1">
           <div className="caption-uppercase text-black mb-1">{product.brand || product.category_name}</div>
           <h1 className="display-sm text-brand-dark">{product.name}</h1>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-4 lg:gap-12 items-center">
           {/* Left: Image */}
-          <div className="space-y-4 w-full mx-auto lg:mx-0">
-            <div className="relative overflow-hidden h-[340px] md:h-[620px]">
+          <div className="space-y-3 w-full min-w-0">
+            <div className="relative overflow-hidden h-[300px] md:h-[420px]">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={currentImage}
@@ -152,15 +160,15 @@ const ProductDetails = () => {
               </AnimatePresence>
             </div>
             {product.variantData && (
-              <div className="grid grid-cols-4 gap-3">
-                {Object.entries(product.variantData).map(([color, data]) => (
+              <div className="flex justify-center gap-3">
+                {Object.keys(product.variantData).map((color) => (
                   <div
                     key={color}
                     onClick={() => handleVariantSelect('color', color)}
                     className={`cursor-pointer transition-all overflow-hidden flex items-center justify-center ${selectedColor === color ? 'opacity-100 scale-105' : 'opacity-50 hover:opacity-80'}`}
-                    style={{ height: '90px' }}
+                    style={{ height: '72px', width: '72px' }}
                   >
-                    <img loading="lazy" decoding="async" src={data.image} alt={color} className="w-full h-full object-contain" />
+                    <img loading="lazy" decoding="async" src={getProductImage(product, color)} alt={color} className="w-full h-full object-contain" />
                   </div>
                 ))}
               </div>
@@ -168,32 +176,32 @@ const ProductDetails = () => {
           </div>
 
           {/* Right: Info */}
-          <div className="flex flex-col">
-            <div className="hidden lg:block caption-uppercase text-black mb-2">
+          <div className="flex flex-col leading-snug">
+            <div className="hidden lg:block caption-uppercase text-black mb-1">
               {product.brand || product.category_name}
             </div>
-            <h1 className="hidden lg:block display-md md:display-lg text-brand-dark mb-4">
+            <h1 className="hidden lg:block display-sm text-brand-dark mb-1">
               {product.name}
             </h1>
-            <div className="title-lg md:display-sm text-brand-dark mb-2 md:mb-8">
+            <div className="title-lg text-brand-dark mb-2">
               Tshs {Number(currentPrice || 0).toLocaleString()}
             </div>
 
-            <p className="body-sm md:body-md text-black mb-3 md:mb-10">
+            <p className="body-sm text-black mb-3">
               {product.description}
             </p>
 
             {/* Variant Selectors */}
-            <div className="space-y-3 md:space-y-8 mb-3 md:mb-10">
+            <div className="space-y-3 mb-4">
               {variantStorages.length > 0 && (
                 <div>
-                  <h4 className="caption-uppercase text-brand-dark mb-2 md:mb-4">Storage</h4>
+                  <h4 className="caption-uppercase text-brand-dark mb-1.5">Storage</h4>
                   <div className="flex flex-wrap gap-2">
                     {variantStorages.map((s) => (
                       <button
                         key={s}
                         onClick={() => handleVariantSelect('storage', s)}
-                        className={`px-3 py-1 md:px-6 md:py-2 text-xs md:text-sm border font-medium rounded-full transition-all ${selectedStorage === s ? 'border-brand-dark bg-brand-dark text-white' : 'border-gray-200 text-black hover:border-brand-dark'}`}
+                        className={`px-3 py-1 text-xs border font-medium rounded-full transition-all ${selectedStorage === s ? 'border-brand-dark bg-brand-dark text-white' : 'border-gray-200 text-black hover:border-brand-dark'}`}
                       >
                         {s}
                       </button>
@@ -204,13 +212,13 @@ const ProductDetails = () => {
 
               {variantColors.length > 0 && (
                 <div>
-                  <h4 className="caption-uppercase text-brand-dark mb-2 md:mb-4">Color</h4>
+                  <h4 className="caption-uppercase text-brand-dark mb-1.5">Color</h4>
                   <div className="flex flex-wrap gap-2">
                     {variantColors.map((c) => (
                       <button
                         key={c}
                         onClick={() => handleVariantSelect('color', c)}
-                        className={`px-3 py-1 md:px-6 md:py-2 text-xs md:text-sm border font-medium rounded-full transition-all ${selectedColor === c ? 'border-brand-dark bg-brand-dark text-white' : 'border-gray-200 text-black hover:border-brand-dark'}`}
+                        className={`px-3 py-1 text-xs border font-medium rounded-full transition-all ${selectedColor === c ? 'border-brand-dark bg-brand-dark text-white' : 'border-gray-200 text-black hover:border-brand-dark'}`}
                       >
                         {c}
                       </button>
@@ -220,25 +228,25 @@ const ProductDetails = () => {
               )}
 
               <div>
-                <h4 className="caption-uppercase text-brand-dark mb-2 md:mb-4">Quantity</h4>
+                <h4 className="caption-uppercase text-brand-dark mb-1.5">Quantity</h4>
                 <div className="flex items-center border border-gray-200 w-fit">
-                  <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="p-2 md:p-3 hover:bg-gray-50"><Minus size={16} /></button>
+                  <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="p-2 hover:bg-gray-50"><Minus size={16} /></button>
                   <span className="w-10 md:w-12 text-center title-sm">{quantity}</span>
-                  <button onClick={() => setQuantity(quantity + 1)} className="p-2 md:p-3 hover:bg-gray-50"><Plus size={16} /></button>
+                  <button onClick={() => setQuantity(quantity + 1)} className="p-2 hover:bg-gray-50"><Plus size={16} /></button>
                 </div>
               </div>
             </div>
 
             {/* Buttons */}
-            <div className="grid grid-cols-2 gap-3 mb-6 md:mb-12">
+            <div className="grid grid-cols-2 gap-2 mb-4">
               <button
                 onClick={() => addToCart(
-                  { ...product, price: currentPrice, variant_id: selectedVariant?.id },
+                  { ...product, price: currentPrice, variant_id: selectedVariant?.id, image: currentImage },
                   quantity,
                   selectedStorage,
                   selectedColor
                 )}
-                className="flex items-center justify-center rounded-full bg-brand-dark text-white py-3 md:py-4 px-4 md:px-8 caption-uppercase hover:bg-gray-800 transition-all"
+                className="flex items-center justify-center rounded-full bg-brand-dark text-white py-3 px-4 caption-uppercase hover:bg-gray-800 transition-all"
               >
                 <ShoppingCart className="mr-1 md:mr-2" size={15} /> Add To Cart
               </button>
@@ -250,34 +258,25 @@ const ProductDetails = () => {
                   price: currentPrice,
                   quantity,
                 }])}
-                className="flex items-center justify-center rounded-full bg-green-600 hover:bg-green-700 text-white py-3 md:py-4 px-4 md:px-8 caption-uppercase transition-all"
+                className="flex items-center justify-center rounded-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 caption-uppercase transition-all"
               >
                 <FaWhatsapp className="mr-1 md:mr-2" size={15} /> Buy Now
               </button>
-            </div>
-
-            {/* Features */}
-            <div className="grid grid-cols-3 gap-3 md:gap-6 pt-5 md:pt-10 border-t border-gray-100">
-              <div className="flex items-center caption text-black">
-                <Truck className="text-brand-dark mr-3" size={18} /> Free Delivery
-              </div>
-              <div className="flex items-center caption text-black">
-                <Shield className="text-brand-dark mr-3" size={18} /> 1 Year Warranty
-              </div>
-              <div className="flex items-center caption text-black">
-                <RefreshCw className="text-brand-dark mr-3" size={18} /> Easy Returns
-              </div>
             </div>
           </div>
         </div>
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="mt-32">
+          <div className="mt-20">
             <h2 className="title-lg text-brand-dark mb-10">Related Products</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-2 gap-y-6 md:gap-8">
               {relatedProducts.map((p) => (
-                <ProductCard key={p.id} product={p} />
+                <ProductCard
+                  key={p.id}
+                  product={p}
+                  plain={String(product.category_name || product.category).toLowerCase() === 'phones'}
+                />
               ))}
             </div>
           </div>

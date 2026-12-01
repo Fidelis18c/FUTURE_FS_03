@@ -5,6 +5,8 @@ import productsData from '../data/products'; // fallback
 import api from '../api';
 import { FiChevronDown } from 'react-icons/fi';
 import { sortIphonesFirst } from '../utils/sortProducts';
+import { withLocalProducts } from '../utils/catalog';
+import { onlyCurrentPhones } from '../utils/phoneLineup';
 
 const SORT_OPTIONS = [
   { value: 'newest', label: 'Newest' },
@@ -31,6 +33,7 @@ const CategoryPage = () => {
     // (matching the static source exactly) — "Samsung" never appears in the
     // name itself, so that nav link needs its own match term.
     const brandTerm = mainCategory === 'tablets' && category === 'samsung' ? 'tab' : category;
+    const visible = (list) => (mainCategory === 'phones' ? onlyCurrentPhones(list) : list);
     try {
       const params = { limit: 100 };
       if (mainCategory) params.category = mainCategory;
@@ -38,20 +41,20 @@ const CategoryPage = () => {
 
       const { data } = await api.get('/products', { params });
       if (data && data.length > 0) {
-        setProducts(sortIphonesFirst(data));
+        setProducts(sortIphonesFirst(visible(withLocalProducts(data, mainCategory, brandTerm))));
       } else {
         // Fallback to static data filtered by path
         let filtered = productsData;
         if (mainCategory) filtered = filtered.filter((p) => p.category === mainCategory);
         if (brandTerm) filtered = filtered.filter((p) => p.name.toLowerCase().includes(brandTerm.toLowerCase()));
-        setProducts(sortIphonesFirst(filtered));
+        setProducts(sortIphonesFirst(visible(filtered)));
       }
     } catch {
       // Fallback to static data
       let filtered = productsData;
       if (mainCategory) filtered = filtered.filter((p) => p.category === mainCategory);
       if (brandTerm) filtered = filtered.filter((p) => p.name.toLowerCase().includes(brandTerm.toLowerCase()));
-      setProducts(sortIphonesFirst(filtered));
+      setProducts(sortIphonesFirst(visible(filtered)));
     } finally {
       setLoading(false);
     }
@@ -127,8 +130,14 @@ const CategoryPage = () => {
           </div>
         ) : products.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-2 md:gap-x-6 gap-y-6 md:gap-y-10">
+            {/* Phones use the same clean card as the home page */}
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                plain={location.pathname.split('/')[1] === 'phones'}
+                hideStorage={location.pathname.split('/')[1] === 'phones'}
+              />
             ))}
           </div>
         ) : (

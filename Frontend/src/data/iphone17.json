@@ -8,21 +8,21 @@
     "price": 3550000,
     "variant": "256GB",
     "description": "The latest iPhone with Titanium design and A18 Pro chip.",
-    "image": "/products/Iphone17-Orange.webp",
+    "image": "/products2/iphone17pro-orange.webp",
     "trending": true,
     "colors": ["Orange","Dark Blue","Silver"],
     "storage": ["256GB","512GB"],
     "variantData": {
       "Orange": {
-        "image": "/products/Iphone17-Orange.webp",
+        "image": "/products2/iphone17pro-orange.webp",
         "prices": { "256GB": 3550000, "512GB": 4400000 }
       },
       "Dark Blue": {
-        "image": "/products/Iphone-17-darkblue.webp",
+        "image": "/products2/iphone17pro-deep-blue.webp",
         "prices": { "256GB": 3550000, "512GB": 4300000 }
       },
       "Silver": {
-        "image": "/products/Iphone17-Silver.webp",
+        "image": "/products2/iphone17pro-silver.webp",
         "prices": { "256GB": 3550000, "512GB": 4400000 }
       }
     },
@@ -42,16 +42,16 @@
     "price": 2300000,
     "variant": "256GB",
     "description": "Powerful performance in a colorful design. The new iPhone 17.",
-    "image": "/products/Iphone17-Plain-Black.webp",
+    "image": "/products2/iphone17-black.webp",
     "trending": true,
     "colors": ["Black","White","Sage","Purple","Blue","Silver"],
     "storage": ["256GB"],
     "variantData": {
-      "Black":     { "image": "/products/Iphone17-Plain-Black.webp",   "prices": { "256GB": 2300000 } },
+      "Black":     { "image": "/products2/iphone17-black.webp",   "prices": { "256GB": 2300000 } },
       "White":     { "image": "/products/Iphone17-Plain-White.webp",   "prices": { "256GB": 2300000 } },
-      "Sage":      { "image": "/products/Iphone17-Plain-Sage.webp",    "prices": { "256GB": 2300000 } },
+      "Sage":      { "image": "/products2/iphone17-sage.webp",    "prices": { "256GB": 2300000 } },
       "Purple":    { "image": "/products/Iphone17-Plain-Purple.webp",  "prices": { "256GB": 2300000 } },
-      "Blue":      { "image": "/products/Iphone17-Plain-Blue.webp",    "prices": { "256GB": 2300000 } },
+      "Blue":      { "image": "/products2/iphone17-blue.webp",    "prices": { "256GB": 2300000 } },
       "Silver":    { "image": "/products/Iphone17-Silver.webp",        "prices": { "256GB": 2300000 } }
     },
     "specs": {
@@ -70,21 +70,21 @@
     "price": 3250000,
     "variant": "256GB",
     "description": "The pro experience in a more compact size. A18 Pro chip and Titanium design.",
-    "image": "/products/Iphone-17-darkblue.webp",
+    "image": "/products2/iphone17pro-orange.webp",
     "trending": true,
     "colors": ["Orange","Dark Blue","Silver"],
     "storage": ["256GB","512GB"],
     "variantData": {
       "Orange": {
-        "image": "/products/Iphone17-Orange.webp",
+        "image": "/products2/iphone17pro-orange.webp",
         "prices": { "256GB": 3250000, "512GB": 3800000 }
       },
       "Dark Blue": {
-        "image": "/products/Iphone-17-darkblue.webp",
+        "image": "/products2/iphone17pro-deep-blue.webp",
         "prices": { "256GB": 3250000, "512GB": 3900000 }
       },
       "Silver": {
-        "image": "/products/Iphone17-Silver.webp",
+        "image": "/products2/iphone17pro-silver.webp",
         "prices": { "256GB": 3250000, "512GB": 3900000 }
       }
     },
@@ -104,15 +104,15 @@
     "price": 2600000,
     "variant": "256GB",
     "description": "Ultra-thin. Ultra-powerful. The all-new iPhone 17 Air.",
-    "image": "/products/Iphone17-Air-Black.webp",
+    "image": "/products2/air-black.webp",
     "trending": true,
     "colors": ["Black","White","Gold","Lightblue"],
     "storage": ["256GB","512GB"],
     "variantData": {
-      "Black":     { "image": "/products/Iphone17-Air-Black.webp",     "prices": { "256GB": 2600000, "512GB": 3100000 } },
-      "White":     { "image": "/products/Iphone17-Air-White.webp",     "prices": { "256GB": 2600000, "512GB": 3100000 } },
-      "Gold":      { "image": "/products/Iphone17-Air-Gold.webp",      "prices": { "256GB": 2600000, "512GB": 3100000 } },
-      "Lightblue": { "image": "/products/Iphone17-Air-Lightblue.webp", "prices": { "256GB": 2600000, "512GB": 3100000 } }
+      "Black":     { "image": "/products2/air-black.webp",     "prices": { "256GB": 2600000, "512GB": 3100000 } },
+      "White":     { "image": "/products2/air-white.webp",     "prices": { "256GB": 2600000, "512GB": 3100000 } },
+      "Gold":      { "image": "/products2/air-white.webp",      "prices": { "256GB": 2600000, "512GB": 3100000 } },
+      "Lightblue": { "image": "/products2/air-blue.webp", "prices": { "256GB": 2600000, "512GB": 3100000 } }
     },
     "specs": {
       "Display": "6.6-inch Super Retina XDR",

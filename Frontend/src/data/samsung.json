@@ -581,15 +581,15 @@
     "price": 1800000,
     "variant": "256GB",
     "description": "Experience the new SAMSUNG GALAXY S25 from Samsung.",
-    "image": "/products/SAMSUNG GALAXY S25 PLAIN ICYBLUE.webp",
+    "image": "/products2/samsung-s25-plain-icyblue.webp",
     "trending": true,
     "colors": ["Icyblue","Mint","Navy","Silver Shadow"],
     "storage": ["256GB","512GB"],
     "variantData": {
-      "Icyblue":      { "image": "/products/SAMSUNG GALAXY S25 PLAIN ICYBLUE.webp",        "prices": { "256GB": 1800000, "512GB": 1950000 } },
-      "Mint":         { "image": "/products/SAMSUNG GALAXY S25 PLAIN MINT.webp",           "prices": { "256GB": 1800000, "512GB": 1950000 } },
-      "Navy":         { "image": "/products/SAMSUNG GALAXY S25 PLAIN NAVY.webp",           "prices": { "256GB": 1800000, "512GB": 1950000 } },
-      "Silver Shadow":{ "image": "/products/SAMSUNG GALAXY S25 PLAIN SILVER SHADOW.webp",  "prices": { "256GB": 1800000, "512GB": 1950000 } }
+      "Icyblue":      { "image": "/products2/samsung-s25-plain-icyblue.webp",        "prices": { "256GB": 1800000, "512GB": 1950000 } },
+      "Mint":         { "image": "/products2/samsung-s25-plain-mint.webp",           "prices": { "256GB": 1800000, "512GB": 1950000 } },
+      "Navy":         { "image": "/products2/samsung-s25-plain-navy.webp",           "prices": { "256GB": 1800000, "512GB": 1950000 } },
+      "Silver Shadow":{ "image": "/products2/samsung-s25-plain-silver-shadow.webp",  "prices": { "256GB": 1800000, "512GB": 1950000 } }
     }
   },
   {
@@ -601,15 +601,15 @@
     "price": 1950000,
     "variant": "256GB",
     "description": "Experience the new SAMSUNG GALAXY S25 PLUS from Samsung.",
-    "image": "/products/SAMSUNG GALAXY S25 PLUS ICYBLUE.webp",
+    "image": "/products2/samsung-s25-plus-icyblue.webp",
     "trending": true,
     "colors": ["Icyblue","Mint","Navy","Silver Shadow"],
     "storage": ["256GB","512GB"],
     "variantData": {
-      "Icyblue":      { "image": "/products/SAMSUNG GALAXY S25 PLUS ICYBLUE.webp",       "prices": { "256GB": 1950000, "512GB": 2100000 } },
-      "Mint":         { "image": "/products/SAMSUNG GALAXY S25 PLUS MINT.webp",          "prices": { "256GB": 1950000, "512GB": 2100000 } },
-      "Navy":         { "image": "/products/SAMSUNG GALAXY S25 PLUS NAVY.webp",          "prices": { "256GB": 1950000, "512GB": 2100000 } },
-      "Silver Shadow":{ "image": "/products/SAMSUNG GALAXY S25 PLUS SILVER SHADOW.webp", "prices": { "256GB": 1950000, "512GB": 2100000 } }
+      "Icyblue":      { "image": "/products2/samsung-s25-plus-icyblue.webp",       "prices": { "256GB": 1950000, "512GB": 2100000 } },
+      "Mint":         { "image": "/products2/samsung-s25-plus-mint.webp",          "prices": { "256GB": 1950000, "512GB": 2100000 } },
+      "Navy":         { "image": "/products2/samsung-s25-plus-navy.webp",          "prices": { "256GB": 1950000, "512GB": 2100000 } },
+      "Silver Shadow":{ "image": "/products2/samsung-s25-plus-silver-shadow.webp", "prices": { "256GB": 1950000, "512GB": 2100000 } }
     }
   },
   {
@@ -621,15 +621,15 @@
     "price": 2300000,
     "variant": "256GB",
     "description": "Experience the new SAMSUNG GALAXY S25 ULTRA from Samsung.",
-    "image": "/products/SAMSUNG GALAXY S25 ULTRA TITANIUM BLACK.webp",
+    "image": "/products2/samsung-s25-ultra-titanium-black.webp",
     "trending": true,
     "colors": ["Titanium Black","Titanium Gray","Titanium Silverblue","Titanium Whitesilver"],
     "storage": ["256GB","512GB"],
     "variantData": {
-      "Titanium Black":      { "image": "/products/SAMSUNG GALAXY S25 ULTRA TITANIUM BLACK.webp",      "prices": { "256GB": 2300000, "512GB": 2400000 } },
-      "Titanium Gray":       { "image": "/products/SAMSUNG GALAXY S25 ULTRA TITANIUM GRAY.webp",       "prices": { "256GB": 2300000, "512GB": 2400000 } },
-      "Titanium Silverblue": { "image": "/products/SAMSUNG GALAXY S25 ULTRA TITANIUM SILVERBLUE.webp", "prices": { "256GB": 2300000, "512GB": 2400000 } },
-      "Titanium Whitesilver":{ "image": "/products/SAMSUNG GALAXY S25 ULTRA TITANIUM WHITESILVER.webp","prices": { "256GB": 2300000, "512GB": 2400000 } }
+      "Titanium Black":      { "image": "/products2/samsung-s25-ultra-titanium-black.webp",      "prices": { "256GB": 2300000, "512GB": 2400000 } },
+      "Titanium Gray":       { "image": "/products2/samsung-s25-ultra-titanium-gray.webp",       "prices": { "256GB": 2300000, "512GB": 2400000 } },
+      "Titanium Silverblue": { "image": "/products2/samsung-s25-ultra-titanium-silverblue.webp", "prices": { "256GB": 2300000, "512GB": 2400000 } },
+      "Titanium Whitesilver":{ "image": "/products2/samsung-s25-ultra-titanium-whitesilver.webp","prices": { "256GB": 2300000, "512GB": 2400000 } }
     }
   },
   {

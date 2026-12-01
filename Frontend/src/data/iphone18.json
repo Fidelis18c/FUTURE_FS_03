@@ -1,0 +1,132 @@
+[
+  {
+    "id": 18001,
+    "name": "iPhone 18 Pro Max",
+    "slug": "iphone-18-pro-max",
+    "category": "phones",
+    "brand": "iPhone",
+    "price": 3000000,
+    "variant": "256GB",
+    "description": "The new iPhone 18 Pro Max, now at HS Store.",
+    "image": "/products2/iphone18-burgundy.webp",
+    "trending": true,
+    "localOnly": true,
+    "colors": [
+      "Burgundy",
+      "Black",
+      "Glacier",
+      "Silver"
+    ],
+    "storage": [
+      "256GB"
+    ],
+    "variantData": {
+      "Burgundy": {
+        "image": "/products2/iphone18-burgundy.webp",
+        "prices": {
+          "256GB": 3000000
+        }
+      },
+      "Black": {
+        "image": "/products2/iphone18-black.webp",
+        "prices": {
+          "256GB": 3000000
+        }
+      },
+      "Glacier": {
+        "image": "/products2/iphone18-glacier.webp",
+        "prices": {
+          "256GB": 3000000
+        }
+      },
+      "Silver": {
+        "image": "/products2/iphone18-silver.webp",
+        "prices": {
+          "256GB": 3000000
+        }
+      }
+    }
+  },
+  {
+    "id": 18002,
+    "name": "iPhone 18 Pro",
+    "slug": "iphone-18-pro",
+    "category": "phones",
+    "brand": "iPhone",
+    "price": 3000000,
+    "variant": "256GB",
+    "description": "The new iPhone 18 Pro, now at HS Store.",
+    "image": "/products2/iphone18-burgundy.webp",
+    "trending": true,
+    "localOnly": true,
+    "colors": [
+      "Burgundy",
+      "Black",
+      "Glacier",
+      "Silver"
+    ],
+    "storage": [
+      "256GB"
+    ],
+    "variantData": {
+      "Burgundy": {
+        "image": "/products2/iphone18-burgundy.webp",
+        "prices": {
+          "256GB": 3000000
+        }
+      },
+      "Black": {
+        "image": "/products2/iphone18-black.webp",
+        "prices": {
+          "256GB": 3000000
+        }
+      },
+      "Glacier": {
+        "image": "/products2/iphone18-glacier.webp",
+        "prices": {
+          "256GB": 3000000
+        }
+      },
+      "Silver": {
+        "image": "/products2/iphone18-silver.webp",
+        "prices": {
+          "256GB": 3000000
+        }
+      }
+    }
+  },
+  {
+    "id": 18003,
+    "name": "iPhone Duo",
+    "slug": "iphone-duo",
+    "category": "phones",
+    "brand": "iPhone",
+    "price": 8000000,
+    "variant": "256GB",
+    "description": "The foldable iPhone Duo, now at HS Store.",
+    "image": "/products2/duo-black.webp",
+    "trending": true,
+    "localOnly": true,
+    "colors": [
+      "Black",
+      "White Silver"
+    ],
+    "storage": [
+      "256GB"
+    ],
+    "variantData": {
+      "Black": {
+        "image": "/products2/duo-black.webp",
+        "prices": {
+          "256GB": 8000000
+        }
+      },
+      "White Silver": {
+        "image": "/products2/duo-white-silver.webp",
+        "prices": {
+          "256GB": 8000000
+        }
+      }
+    }
+  }
+]

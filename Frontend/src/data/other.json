@@ -208,7 +208,7 @@
     "price": 100000,
     "variant": "Standard",
     "description": "Experience the new JBL BOOM BOX 3 from JBL.",
-    "image": "/products/JBL BOOM BOX 3.webp",
+    "image": "/products2/jbl-boom-box-3.webp",
     "trending": true,
     "colors": [
       "Default"
@@ -216,7 +216,7 @@
     "storage": [],
     "variantData": {
       "Default": {
-        "image": "/products/JBL BOOM BOX 3.webp",
+        "image": "/products2/jbl-boom-box-3.webp",
         "prices": {
           "Standard": 100000
         }
@@ -232,7 +232,7 @@
     "price": 1380000,
     "variant": "Standard",
     "description": "Experience the new JBL BOOM BOX 4 from JBL.",
-    "image": "/products/JBL BOOM BOX 4.webp",
+    "image": "/products2/jbl-boom-box-4.webp",
     "trending": true,
     "colors": [
       "Default"
@@ -240,7 +240,7 @@
     "storage": [],
     "variantData": {
       "Default": {
-        "image": "/products/JBL BOOM BOX 4.webp",
+        "image": "/products2/jbl-boom-box-4.webp",
         "prices": {
           "Standard": 1380000
         }
@@ -256,7 +256,7 @@
     "price": 1420000,
     "variant": "Standard",
     "description": "Experience the new JBL PARTYBOX 320 from JBL.",
-    "image": "/products/JBL PARTYBOX 320.webp",
+    "image": "/products2/jbl-partybox-320.webp",
     "trending": true,
     "colors": [
       "Default"
@@ -264,7 +264,7 @@
     "storage": [],
     "variantData": {
       "Default": {
-        "image": "/products/JBL PARTYBOX 320.webp",
+        "image": "/products2/jbl-partybox-320.webp",
         "prices": {
           "Standard": 1420000
         }
@@ -280,7 +280,7 @@
     "price": 1650000,
     "variant": "Standard",
     "description": "Experience the new JBL PARTYBOX 710 from JBL.",
-    "image": "/products/JBL PARTYBOX 710.webp",
+    "image": "/products2/jbl-partybox-710.webp",
     "trending": true,
     "colors": [
       "Default"
@@ -288,7 +288,7 @@
     "storage": [],
     "variantData": {
       "Default": {
-        "image": "/products/JBL PARTYBOX 710.webp",
+        "image": "/products2/jbl-partybox-710.webp",
         "prices": {
           "Standard": 1650000
         }
@@ -304,7 +304,7 @@
     "price": 290000,
     "variant": "Standard",
     "description": "Experience the new JBL TUNE 770NC from JBL.",
-    "image": "/products/JBL TUNE 770NC .webp",
+    "image": "/products2/jbl-tune-770nc.webp",
     "trending": true,
     "colors": [
       "Default"
@@ -312,7 +312,7 @@
     "storage": [],
     "variantData": {
       "Default": {
-        "image": "/products/JBL TUNE 770NC .webp",
+        "image": "/products2/jbl-tune-770nc.webp",
         "prices": {
           "Standard": 290000
         }
@@ -328,7 +328,7 @@
     "price": 380000,
     "variant": "Standard",
     "description": "Experience the new JBL TUNE 780NC from JBL.",
-    "image": "/products/JBL TUNE 780NC.webp",
+    "image": "/products2/jbl-tune-780nc.webp",
     "trending": true,
     "colors": [
       "Default"
@@ -336,7 +336,7 @@
     "storage": [],
     "variantData": {
       "Default": {
-        "image": "/products/JBL TUNE 780NC.webp",
+        "image": "/products2/jbl-tune-780nc.webp",
         "prices": {
           "Standard": 380000
         }
@@ -352,7 +352,7 @@
     "price": 300000,
     "variant": "Standard",
     "description": "Experience the new JBL WAVE BEAM 2 from JBL.",
-    "image": "/products/JBL WAVE BEAM 2.webp",
+    "image": "/products2/jbl-wave-beam-2.webp",
     "trending": true,
     "colors": [
       "Default"
@@ -360,7 +360,7 @@
     "storage": [],
     "variantData": {
       "Default": {
-        "image": "/products/JBL WAVE BEAM 2.webp",
+        "image": "/products2/jbl-wave-beam-2.webp",
         "prices": {
           "Standard": 300000
         }
@@ -376,7 +376,7 @@
     "price": 250000,
     "variant": "Standard",
     "description": "Experience the new JBL WAVE BEAM from JBL.",
-    "image": "/products/JBL WAVE BEAM.webp",
+    "image": "/products2/jbl-wave-beam.webp",
     "trending": true,
     "colors": [
       "Default"
@@ -384,7 +384,7 @@
     "storage": [],
     "variantData": {
       "Default": {
-        "image": "/products/JBL WAVE BEAM.webp",
+        "image": "/products2/jbl-wave-beam.webp",
         "prices": {
           "Standard": 250000
         }

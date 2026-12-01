@@ -1,111 +1,121 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-// Import assets from the provided asset folder
-import logo from '../assets/HSMOBILESTORElogo.webp';
-import iphoneHero2image from '../assets/hero/IphoneHeroB.webp';
-import iphoneHero3image from '../assets/hero/IphoneHeroC.webp';
-import iphoneHero4image from '../assets/hero/IphoneHeroD.webp';
-import samsungImage1 from '../assets/hero/SamsungHero2.webp';
-import iphoneHero5image from '../assets/hero/SamsungHero3.webp';
-import jblHeadphonesImage from '../assets/hero/JBL headphones.webp';
-import fourSpeakersImage from '../assets/hero/FourSpeakers.webp';
-import macBookProImage from '../assets/hero/MacBookPro.webp';
-import oraimoPodsImage from '../assets/hero/OraimoPods.webp';
-import pixelImage from '../assets/hero/PIxel.webp';
+import iphoneLineup17 from '../assets/hero/IphoneHeroC.webp';
+import samsungUltra from '../assets/hero/SamsungHero2.webp';
+import jblHeadphones from '../assets/hero/JBL headphones.webp';
+import speakers from '../assets/hero/FourSpeakers.webp';
+import macBook from '../assets/hero/MacBookPro.webp';
+import oraimoPods from '../assets/hero/OraimoPods.webp';
+import pixel from '../assets/hero/PIxel.webp';
+import iphoneFamily from '../assets/hero/iphone-family.webp';
+import samsungFamily from '../assets/hero/samsung-family.webp';
 
+// Each tile shows its first photo and swaps to the second on hover (mouse)
+// or by itself every few seconds on phones, which have no hover.
+// `size` places the tile in the mosaic; the first one is the large square.
+const tiles = [
+  {
+    size: 'col-span-2 row-span-2 bg-[#f4f5f7]',
+    photos: [
+      { src: iphoneLineup17, alt: 'iPhone 17 lineup', path: '/phones/iphone' },
+      { src: '/products2/iphone18-burgundy.webp', alt: 'iPhone 18 Pro', path: '/product/iphone-18-pro', fit: 'object-contain p-[9%] mix-blend-multiply' },
+    ],
+  },
+  {
+    photos: [
+      { src: samsungUltra, alt: 'Samsung Galaxy Ultra', path: '/phones/samsung' },
+      { src: pixel, alt: 'Google Pixel', path: '/phones' },
+    ],
+  },
+  {
+    photos: [
+      { src: jblHeadphones, alt: 'JBL headphones', path: '/audio/jbl' },
+      { src: oraimoPods, alt: 'Oraimo earbuds', path: '/audio/oraimo' },
+    ],
+  },
+  {
+    photos: [
+      { src: speakers, alt: 'Portable speakers', path: '/audio/speakers' },
+      { src: macBook, alt: 'MacBook Pro', path: '/' },
+    ],
+  },
+  {
+    // white-background shots: inset, and blended into the tile colour
+    size: 'bg-[#f4f5f7]',
+    photos: [
+      { src: iphoneFamily, alt: 'iPhone lineup', path: '/phones/iphone', fit: 'object-contain p-[7%] mix-blend-multiply' },
+      { src: samsungFamily, alt: 'Samsung Galaxy lineup', path: '/phones/samsung', fit: 'object-contain p-[7%] mix-blend-multiply' },
+    ],
+  },
+];
 
-const Hero = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+// Phones and tablets: swap every SWAP_MS. Also follows window resizing, so a
+// narrowed desktop window behaves like a phone.
+const SWAP_MS = 2000;
+const NO_HOVER = '(hover: none), (max-width: 767px)';
 
-  const slides = [
-    { id: 1, image: iphoneHero2image, path: '/phones/iphone', category: 'iPhone' },
-    { id: 2, image: iphoneHero3image, path: '/phones/iphone', category: 'iPhone' },
-    { id: 3, image: iphoneHero4image, path: '/phones/iphone', category: 'iPhone' },
-    { id: 4, image: samsungImage1, path: '/phones/samsung', category: 'Samsung' },
-    { id: 5, image: iphoneHero5image, path: '/phones/samsung', category: 'Samsung' },
-    { id: 6, image: jblHeadphonesImage, path: '/audio/jbl', category: 'JBL' },
-    { id: 7, image: fourSpeakersImage, path: '/audio/speakers', category: 'Speakers' },
-    { id: 8, image: pixelImage, path: '/phones/pixel', category: 'Pixel' },
-    { id: 9, image: oraimoPodsImage, path: '/audio/oraimo', category: 'Oraimo Pods' },
-    { id: 10, image: macBookProImage, path: '/', category: 'MacBook' },
-  ];
+const useAutoSwap = () => {
+  const [swapped, setSwapped] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [slides.length]);
+    const query = window.matchMedia(NO_HOVER);
+    let timer;
+    const sync = () => {
+      clearInterval(timer);
+      setSwapped(false);
+      if (query.matches) timer = setInterval(() => setSwapped((v) => !v), SWAP_MS);
+    };
+    sync();
+    query.addEventListener('change', sync);
+    return () => {
+      clearInterval(timer);
+      query.removeEventListener('change', sync);
+    };
+  }, []);
+
+  return swapped;
+};
+
+const Tile = ({ tile, swapped }) => {
+  const [hovered, setHovered] = useState(false);
+  const active = hovered || swapped ? 1 : 0;
 
   return (
-    // pb-4 leaves slack under the bottom-anchored images so the spring's
-    // slight overshoot never dips past the overflow-hidden edge
-    <section className="relative w-full h-[35vh] md:h-[60vh] bg-transparent overflow-hidden flex flex-col justify-between pt-0 pb-4 px-6 md:px-12 lg:px-24">
+    <Link
+      to={tile.photos[active].path}
+      aria-label={tile.photos[active].alt}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(e) => e.target.matches(':focus-visible') && setHovered(true)}
+      onBlur={() => setHovered(false)}
+      className={`relative block overflow-hidden ${tile.size || ''}`}
+    >
+      {tile.photos.map((photo, i) => (
+        <img
+          key={photo.src}
+          src={photo.src}
+          alt=""
+          loading="lazy"
+          draggable="false"
+          className={`absolute inset-0 w-full h-full ${photo.fit || 'object-cover'} transition-all duration-[1200ms] md:duration-500 ease-in-out ${i === active ? 'opacity-100' : 'opacity-0'} ${hovered ? 'scale-105' : ''}`}
+        />
+      ))}
+    </Link>
+  );
+};
 
-      {/* SHOWROOM AREA */}
-      <div className="relative flex-1 flex items-center justify-center">
-        <div className="relative w-full max-w-7xl h-full flex items-center justify-center">
-          {slides.map((slide, index) => {
-            const total = slides.length;
-            let distance = index - activeIndex;
+// Product mosaic with no gaps; same side edges as the three cards above it.
+const Hero = () => {
+  const swapped = useAutoSwap();
 
-            // Proper circular wrapping logic
-            if (distance > total / 2) distance -= total;
-            if (distance < -total / 2) distance += total;
-
-            const isActive = index === activeIndex;
-            const absDistance = Math.abs(distance);
-
-            // We keep everything mounted but hide the ones that are far away
-            // This prevents "stuttering" caused by mounting/unmounting
-            const isVisible = absDistance <= 2;
-
-            return (
-              <motion.div
-                key={slide.id}
-                initial={false}
-                animate={{
-                  x: distance * (window.innerWidth < 768 ? 140 : 400),
-                  scale: isActive ? 1.15 : 0.75,
-                  opacity: isVisible ? (isActive ? 1 : 0.4) : 0,
-                  zIndex: isActive ? 30 : 20 - absDistance,
-                  // Raise the active slide instead of sinking the others:
-                  // nothing ever translates below the container's bottom edge,
-                  // so the overflow-hidden section can't clip the images.
-                  y: isActive ? -60 : 0,
-                  pointerEvents: isVisible ? 'auto' : 'none',
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 80,
-                  damping: 20,
-                  mass: 0.8,
-                }}
-                // Scale grows upward from the bottom edge, not past it.
-                style={{ transformOrigin: 'bottom center' }}
-                className="absolute bottom-0 cursor-pointer select-none"
-                onClick={() => setActiveIndex(index)}
-              >
-                <Link to={slide.path} className="block relative">
-                  <img
-                    src={slide.image}
-                    alt={slide.category}
-                    loading="eager"
-                    fetchPriority="high"
-                    className={`w-72 md:w-96 lg:w-[40rem] h-auto object-contain transition-all duration-700 ${isActive ? 'drop-shadow-[0_40px_60px_rgba(0,0,0,0.3)]' : ''}`}
-                    style={{ mixBlendMode: 'multiply' }}
-                    draggable="false"
-                  />
-                </Link>
-              </motion.div>
-            );
-          })}
-        </div>
+  return (
+    <section className="px-6 md:px-12 lg:px-24 pb-12 bg-white">
+      <div className="max-w-7xl mx-auto grid grid-cols-2 auto-rows-[150px] md:grid-cols-4 md:auto-rows-[260px] rounded-2xl overflow-hidden">
+        {tiles.map((tile) => (
+          <Tile key={tile.photos[0].src} tile={tile} swapped={swapped} />
+        ))}
       </div>
-
-
     </section>
   );
 };

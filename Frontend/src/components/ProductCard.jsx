@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import productsData from '../data/products';
+import { getProductImage } from '../utils/catalog';
 
 // Map color names to CSS colors for swatches
 const COLOR_MAP = {
@@ -20,6 +20,9 @@ const COLOR_MAP = {
   'lightblue': '#93C5FD',
   'light blue': '#93C5FD',
   'sage': '#8FAF8F',
+  'burgundy': '#5C1F2E',
+  'glacier': '#A9BED3',
+  'white silver': '#DDDDE0',
   'hazel': '#A08060',
   'purple': '#9B59B6',
   'titanium violet': '#7B68EE',
@@ -61,49 +64,35 @@ const getPrice = (product, selectedColor, selectedStorage) => {
   return product.price;
 };
 
-// Pull the image for a color out of a product's variantData, tolerating
-// case differences in the color name ("Lightblue" vs "lightblue").
-const variantImage = (target, selectedColor) => {
-  if (!target?.variantData || !selectedColor) return null;
-  if (target.variantData[selectedColor]?.image) return target.variantData[selectedColor].image;
-  const key = Object.keys(target.variantData).find(
-    (k) => k.toLowerCase() === selectedColor.toLowerCase()
-  );
-  return (key && target.variantData[key]?.image) || null;
-};
+const toGB = (size) => parseFloat(size) * (/tb/i.test(size) ? 1024 : 1);
 
-// The hand-picked images in the static catalog (src/data/*.json) are the
-// source of truth for how a product looks: when a static entry matches the
-// product (by slug or name), its images win over whatever image_url the API
-// row carries. API images are only a fallback for products that don't exist
-// in the static catalog (e.g. newly added via the admin portal).
-const getImage = (product, selectedColor) => {
-  const staticMatch = productsData.find(
-    (p) => p.slug === product.slug || p.name?.toLowerCase() === product.name?.toLowerCase()
-  );
-
-  return (
-    variantImage(staticMatch, selectedColor) ||
-    variantImage(product, selectedColor) ||
-    staticMatch?.image ||
-    product.image ||
-    product.image_url ||
-    '/HSMOBILESTORElogo.webp'
-  );
-};
+// Some names are stored in capitals, which are wide enough to wrap onto a
+// second line and push that card out of step with the rest of its row.
+const displayName = (name = '') =>
+  name === name.toUpperCase()
+    ? name.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase())
+    : name;
 
 // `eager` marks above-the-fold cards: their image skips lazy-loading and is
 // fetched at high priority so the first row paints as soon as possible.
-const ProductCard = ({ product, eager = false }) => {
+// `plain` drops the grey backgrounds and the color swatches;
+// `hideStorage` drops the GB buttons.
+const ProductCard = ({ product, eager = false, plain = false, hideStorage = false }) => {
   const navigate = useNavigate();
   const hasColors = product.colors && product.colors.length > 0;
   const hasStorage = product.storage && product.storage.length > 0;
 
   const [selectedColor, setSelectedColor] = useState(hasColors ? product.colors[0] : null);
-  const [selectedStorage, setSelectedStorage] = useState(hasStorage ? product.storage[0] : null);
+  const [selectedStorage, setSelectedStorage] = useState(() => {
+    if (!hasStorage) return null;
+    // With the GB buttons hidden, always show the entry (smallest) price.
+    return hideStorage ? [...product.storage].sort((a, b) => toGB(a) - toGB(b))[0] : product.storage[0];
+  });
 
   const displayPrice = getPrice(product, selectedColor, selectedStorage);
-  const displayImage = getImage(product, selectedColor);
+  const displayImage = getProductImage(product, selectedColor);
+  // Trimmed studio shots are shown whole; older photos fill the frame.
+  const isCutout = displayImage.startsWith('/products2/');
 
   const getTargetUrl = () => {
     const parts = [];
@@ -121,32 +110,32 @@ const ProductCard = ({ product, eager = false }) => {
     <motion.div
       whileHover={{ y: -4 }}
       onClick={handleCardClick}
-      className="group overflow-hidden transition-all duration-300 rounded-2xl flex flex-col cursor-pointer"
-      style={{ backgroundColor: '#f5f5f7' }}
+      className="group h-full overflow-hidden transition-all duration-300 rounded-2xl flex flex-col cursor-pointer"
+      style={{ backgroundColor: plain ? '#fff' : '#f5f5f7' }}
     >
       {/* Image Area — #F2F2F2, the same background baked into the
           admin-uploaded product photos, so transparent catalog images match */}
-      <div className="relative w-full overflow-hidden flex-shrink-0" style={{ height: '260px', backgroundColor: '#F2F2F2' }}>
+      <div className={`relative w-full overflow-hidden flex-shrink-0 ${hideStorage ? 'h-52 md:h-64' : 'h-64 md:h-80'}`} style={{ backgroundColor: plain ? '#fff' : '#F2F2F2' }}>
         <img
           src={displayImage}
           alt={product.name}
           loading={eager ? 'eager' : 'lazy'}
           fetchPriority={eager ? 'high' : 'auto'}
           decoding="async"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${isCutout ? 'object-contain p-2 mix-blend-multiply' : 'object-cover'}`}
           onError={(e) => { e.target.src = '/HSMOBILESTORElogo.webp'; }}
         />
       </div>
 
       {/* Info Area */}
-      <div className="px-3 md:px-5 pb-4 pt-3 flex flex-col gap-3">
+      <div className="flex-1 px-3 md:px-5 pb-4 pt-3 flex flex-col gap-3">
         {/* Name */}
         <h3 className="title-sm text-brand-dark group-hover:text-gray-600 transition-colors">
-          {product.name}
+          {displayName(product.name)}
         </h3>
 
         {/* Color Swatches */}
-        {hasColors && (
+        {hasColors && !plain && (
           <div className="flex items-center gap-1.5 flex-wrap" onClick={(e) => e.stopPropagation()}>
             {product.colors.map((color) => (
               <button
@@ -175,7 +164,7 @@ const ProductCard = ({ product, eager = false }) => {
         )}
 
         {/* Storage Pills */}
-        {hasStorage && (
+        {hasStorage && !hideStorage && (
           <div className="flex items-center gap-1.5 flex-wrap" onClick={(e) => e.stopPropagation()}>
             {product.storage.map((size) => (
               <button
@@ -198,8 +187,8 @@ const ProductCard = ({ product, eager = false }) => {
         )}
 
         {/* Price + Buy */}
-        <div className="flex items-center justify-between mt-1" onClick={(e) => e.stopPropagation()}>
-          <span className="title-sm text-brand-dark">
+        <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between mt-auto pt-1" onClick={(e) => e.stopPropagation()}>
+          <span className="title-sm text-brand-dark whitespace-nowrap">
             Tshs {Number(displayPrice || 0).toLocaleString()}
           </span>
           <button

@@ -1,8 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Poppins:wght@400&family=Playfair+Display:ital,wght@1,400;1,500&display=swap');
+/* MiSans Latin — Xiaomi's typeface, served from Xiaomi's font CDN */
+@import url('https://i02.appmifile.com/i18n/fonts/MiSansLatin/index.css');
 @import "tailwindcss";
 
 
 @theme {
+  --font-sans: 'MiSans Latin', sans-serif;
   --color-brand-gray: #D2D2D2;
   --color-brand-white: #FFFFFF;
   --color-brand-dark: #1A1A1A;
@@ -11,71 +13,71 @@
 
 /* ══════════════════════════════════════════════════
    Typography tokens — the single source of truth for
-   text styling. The site face is Figtree throughout.
+   text styling. The site face is MiSans Latin throughout,
+   with the weights and scale of mi.com product pages.
    Usable with responsive variants: e.g. md:display-lg.
 ══════════════════════════════════════════════════ */
 @utility display-xl {
-  font-family: 'Figtree', sans-serif;
-  font-size: 72px; font-weight: 500; line-height: 1; letter-spacing: -2.5px;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 68px; font-weight: 700; line-height: 1.09; letter-spacing: 0;
 }
 @utility display-lg {
-  font-family: 'Figtree', sans-serif;
-  font-size: 56px; font-weight: 500; line-height: 1.05; letter-spacing: -2px;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 56px; font-weight: 700; line-height: 1.12; letter-spacing: 0;
 }
 @utility display-md {
-  font-family: 'Figtree', sans-serif;
-  font-size: 40px; font-weight: 500; line-height: 1.1; letter-spacing: -1px;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 40px; font-weight: 700; line-height: 1.14; letter-spacing: 0;
 }
 @utility display-sm {
-  font-family: 'Figtree', sans-serif;
-  font-size: 32px; font-weight: 500; line-height: 1.15; letter-spacing: -0.5px;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: 0;
 }
 @utility title-lg {
-  font-family: 'Figtree', sans-serif;
-  font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -0.3px;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: 0;
 }
 @utility title-md {
-  font-family: 'Figtree', sans-serif;
+  font-family: 'MiSans Latin', sans-serif;
   font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 0;
 }
 @utility title-sm {
-  font-family: 'Figtree', sans-serif;
+  font-family: 'MiSans Latin', sans-serif;
   font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: 0;
 }
 @utility body-md {
-  font-family: 'Figtree', sans-serif;
-  font-size: 16px; font-weight: 400; line-height: 1.55; letter-spacing: 0;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 16px; font-weight: 300; line-height: 1.5; letter-spacing: 0;
 }
 @utility body-sm {
-  font-family: 'Figtree', sans-serif;
-  font-size: 14px; font-weight: 400; line-height: 1.55; letter-spacing: 0;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 14px; font-weight: 300; line-height: 1.5; letter-spacing: 0;
 }
 @utility caption {
-  font-family: 'Figtree', sans-serif;
-  font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: 0;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: 0;
 }
 @utility caption-uppercase {
-  font-family: 'Figtree', sans-serif;
-  font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 1.5px;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 1px;
   text-transform: uppercase;
 }
 @utility button-text {
-  font-family: 'Figtree', sans-serif;
-  font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: 0;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 15px; font-weight: 500; line-height: 1; letter-spacing: 0;
 }
 @utility nav-link {
-  font-family: 'Figtree', sans-serif;
-  font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: 0;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: 0;
 }
-/* Accent body — Poppins, a rounder geometric face clearly distinct
-   from Inter, for touches like the Core Values card paragraphs. */
+/* Accent body — used by the Core Values card paragraphs. */
 @utility body-accent {
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px; font-weight: 400; line-height: 1.65; letter-spacing: 0.1px;
+  font-family: 'MiSans Latin', sans-serif;
+  font-size: 14px; font-weight: 300; line-height: 1.65; letter-spacing: 0;
 }
 
 :root {
-  font-family: 'Figtree', -apple-system, system-ui, sans-serif;
+  font-family: 'MiSans Latin', -apple-system, system-ui, sans-serif;
   line-height: 1.55;
   font-weight: 400;
 

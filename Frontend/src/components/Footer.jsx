@@ -18,19 +18,19 @@ const AccordionSection = ({ title, children }) => {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border-b border-gray-100 lg:border-none">
+    <div className="border-b border-black/10 lg:border-none">
       {/* Mobile toggle header */}
       <button
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center justify-between py-4 lg:py-0 lg:pointer-events-none"
       >
-        <h4 className="caption-uppercase text-brand-dark">{title}</h4>
+        <h4 className="title-sm text-black">{title}</h4>
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.25 }}
           className="lg:hidden"
         >
-          <FiChevronDown size={16} className="text-gray-400" />
+          <FiChevronDown size={16} className="text-black" />
         </motion.span>
       </button>
 
@@ -57,24 +57,24 @@ const AccordionSection = ({ title, children }) => {
 
 const Footer = () => {
   return (
-    <footer className="bg-white border-t border-gray-100 pt-14 pb-10 px-6 md:px-12 lg:px-24">
+    <footer className="bg-[#ececec] pt-16 pb-10 px-6 md:px-12 lg:px-24">
       <div className="max-w-7xl mx-auto">
 
         {/* Top grid */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-0 lg:gap-8">
 
-          {/* Brand — always fully visible */}
-          <div className="space-y-5 pb-8 lg:pb-0 border-b border-gray-100 lg:border-none mb-2 lg:mb-0">
+          {/* Brand — always visible; sits below the link lists on mobile */}
+          <div className="space-y-5 order-last lg:order-none pt-10 lg:pt-0">
             <Link to="/" className="flex items-center justify-center lg:justify-start">
               <img loading="lazy" src="/HSMOBILESTORElogo.webp" alt="HS MOBILE STORE" className="h-16 md:h-20 object-contain" />
             </Link>
-            <p className="body-sm text-black text-center lg:text-left max-w-xs mx-auto lg:mx-0">
+            <p className="body-sm text-black/70 text-center lg:text-left max-w-xs mx-auto lg:mx-0">
               Premium devices and accessories for the smart generation. Quality you can trust, service you'll love.
             </p>
             <div className="flex space-x-3 justify-center lg:justify-start">
               {[FiFacebook, FiInstagram, FiTwitter, FiYoutube].map((Icon, i) => (
                 <a key={i} href="#"
-                  className="w-10 h-10 bg-gray-100 flex items-center justify-center rounded-full hover:bg-brand-dark hover:text-white transition-all">
+                  className="w-10 h-10 bg-white text-black flex items-center justify-center rounded-full hover:bg-black hover:text-white transition-all">
                   <Icon size={16} />
                 </a>
               ))}
@@ -89,7 +89,7 @@ const Footer = () => {
                   <Link
                     to={link.path}
                     onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                    className="flex items-center py-2 lg:py-0 nav-link text-black hover:text-brand-orange active:text-brand-orange transition-colors border-b border-gray-50 lg:border-none last:border-none"
+                    className="flex items-center py-2 lg:py-0 body-sm text-black/70 hover:text-black active:text-black transition-colors border-b border-black/5 lg:border-none last:border-none"
                   >
                     {link.label}
                   </Link>
@@ -105,7 +105,7 @@ const Footer = () => {
                 <li key={cat.label}>
                   <Link
                     to={cat.path}
-                    className="flex items-center py-2 lg:py-0 nav-link text-black hover:text-brand-orange active:text-brand-orange transition-colors border-b border-gray-50 lg:border-none last:border-none"
+                    className="flex items-center py-2 lg:py-0 body-sm text-black/70 hover:text-black active:text-black transition-colors border-b border-black/5 lg:border-none last:border-none"
                   >
                     {cat.label}
                   </Link>
@@ -122,8 +122,8 @@ const Footer = () => {
                 { label: 'Phone', value: '+255 762 889 818' },
                 { label: 'Address', value: 'P.O. Box 1234, Dar es Salaam, Tanzania' },
               ].map((item) => (
-                <li key={item.label} className="py-3 lg:py-0 border-b border-gray-50 lg:border-none last:border-none">
-                  <span className="block caption text-brand-dark mb-0.5">{item.label}:</span>
+                <li key={item.label} className="py-3 lg:py-0 border-b border-black/5 lg:border-none last:border-none">
+                  <span className="block caption text-black/50 mb-0.5">{item.label}:</span>
                   <span className="body-sm text-black">{item.value}</span>
                 </li>
               ))}
@@ -133,13 +133,13 @@ const Footer = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-gray-100 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="caption text-black text-center sm:text-left">
+        <div className="border-t border-black/10 mt-8 lg:mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="caption text-black/60 text-center sm:text-left">
             © {new Date().getFullYear()} HS STORE. All rights reserved.
           </p>
           <div className="flex space-x-6">
-            <Link to="#" className="caption text-black hover:text-brand-orange transition-colors">Privacy Policy</Link>
-            <Link to="#" className="caption text-black hover:text-brand-orange transition-colors">Terms of Service</Link>
+            <Link to="#" className="caption text-black/60 hover:text-black transition-colors">Privacy Policy</Link>
+            <Link to="#" className="caption text-black/60 hover:text-black transition-colors">Terms of Service</Link>
           </div>
         </div>
 

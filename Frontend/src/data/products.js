@@ -1,3 +1,4 @@
+import iphone18 from './iphone18.json';
 import iphone17 from './iphone17.json';
 import iphone16 from './iphone16.json';
 import iphone15 from './iphone15.json';
@@ -10,6 +11,7 @@ import other from './other.json';
 import iphoneother from './iphoneother.json';
 
 const productsData = [
+  ...iphone18,
   ...iphone17,
   ...iphone16,
   ...iphone15,

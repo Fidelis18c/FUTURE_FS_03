@@ -67,7 +67,7 @@ const AboutUs = () => {
     <div className="bg-white">
 
       {/* Full-screen video hero */}
-      <section className="relative w-full -mt-16" style={{ height: 'calc(100vh + 4rem)' }}>
+      <section className="relative w-full -mt-12" style={{ height: 'calc(100vh + 3rem)' }}>
         <video
           src={aboutHeroVideo}
           autoPlay

@@ -5,12 +5,13 @@ import ProductCard from '../components/ProductCard';
 import api from '../api';
 import productsData from '../data/products'; // fallback + instant first paint
 import { sortIphonesFirst } from '../utils/sortProducts';
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Truck, Lock, Award } from 'lucide-react';
+import { withLocalProducts } from '../utils/catalog';
+import { onlyCurrentPhones } from '../utils/phoneLineup';
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 
-import heroVideoOne from '../assets/Hero2/VideoHeroOne.mp4';
-import heroVideoTwo from '../assets/Hero2/VideoHeroTwo.mp4';
-import heroVideoThree from '../assets/Hero2/VideoHeroThree.mp4';
+import heroImage from '../assets/Hero1/hero-iphone.webp';
+import heroWoman from '../assets/Hero1/hero-woman.webp';
 import featureVideo from '../assets/Hero2/The handcrafted wireless to daily mastery..mp4';
 import aboutUsVideo from '../assets/AboutImage/About1.mp4';
 import contactUsVideo from '../assets/AboutImage/About2.mp4';
@@ -19,6 +20,8 @@ import shippingVideo from '../assets/AboutImage/About6.mp4';
 
 const INITIAL_PRODUCTS = 8;
 const STEP_SIZE = 8;
+const HERO_SLIDES = 2;
+const HERO_SLIDE_MS = 5000; // how long each hero slide stays on screen
 
 const exploreCards = [
   { title: 'About Us', video: aboutUsVideo },
@@ -27,14 +30,21 @@ const exploreCards = [
   { title: 'Support Center', video: supportCenterVideo },
 ];
 
-const topHeroItems = [
-  { type: 'video', src: heroVideoOne },
-  { type: 'video', src: heroVideoTwo },
-  { type: 'video', src: heroVideoThree },
+// One edge-to-edge row of photos under the feature video.
+const stripPhotos = [
+  { src: '/strip/iphone-pair.webp', alt: 'iPhone and foldable iPhone Duo', width: 676, height: 600 },
+  { src: '/strip/duo.webp', alt: 'Hands holding an iPhone Duo', width: 779, height: 513 },
+  { src: '/strip/iphone-watch.webp', alt: 'iPhone camera screen beside an Apple Watch', width: 521, height: 600 },
+  { src: '/strip/iphone18.webp', alt: 'Burgundy iPhone close-up', width: 372, height: 395 },
+  { src: '/strip/samsung.webp', alt: 'Samsung Galaxy phones in four colors', width: 1023, height: 600 },
+  { src: '/strip/pixel.webp', alt: 'Google Pixel phone', width: 499, height: 600 },
+  { src: '/strip/airpods.webp', alt: 'AirPods', width: 638, height: 426 },
+  { src: '/strip/macbook.webp', alt: 'Hand holding a MacBook', width: 664, height: 600 },
+  { src: '/strip/ipads.webp', alt: 'iPads in several colors', width: 513, height: 600 },
 ];
 
 // Shown instantly while the live API loads, so the grid never sits empty.
-const staticPhones = sortIphonesFirst(productsData.filter((p) => p.category === 'phones'));
+const staticPhones = sortIphonesFirst(onlyCurrentPhones(productsData.filter((p) => p.category === 'phones')));
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -46,21 +56,16 @@ const itemVariants = {
 };
 const cardFromLeft  = { hidden: { opacity: 0, x: -60 }, visible: { opacity: 1, x: 0 } };
 const cardFromRight = { hidden: { opacity: 0, x: 60 },  visible: { opacity: 1, x: 0 } };
-const cardAngleLeft  = { hidden: { opacity: 0, y: 60, x: -40, rotate: -10 }, visible: { opacity: 1, y: 0, x: 0, rotate: 0 } };
-const cardAngleRight = { hidden: { opacity: 0, y: 60, x: 40,  rotate: 10  }, visible: { opacity: 1, y: 0, x: 0, rotate: 0 } };
+const cardAngleLeft  = { hidden: { opacity: 0, y: 60 }, visible: { opacity: 1, y: 0 } };
+const cardAngleRight = { hidden: { opacity: 0, y: 60 }, visible: { opacity: 1, y: 0 } };
 const cardBounce = {
   whileHover: { y: -12, scale: 1.03 },
   transition: { type: 'spring', stiffness: 350, damping: 12 },
 };
 
-// Rich dark gradient — deep indigo shifting to warm dark amber; definitely not plain black
-const HERO_BG = 'linear-gradient(155deg, #13111c 0%, #1f1509 52%, #13111c 100%)';
-
 const Home = () => {
   const [allProducts, setAllProducts] = useState([]);
   const [visibleCount, setVisibleCount] = useState(INITIAL_PRODUCTS);
-  const [slide, setSlide] = useState(0);
-  const [direction, setDirection] = useState(1);
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
   const [exploreHidden, setExploreHidden] = useState(false);
   const lastScrollY = useRef(0);
@@ -89,7 +94,14 @@ const Home = () => {
     fetchProducts();
   }, []);
 
-  const trendingProducts = allProducts.length > 0 ? sortIphonesFirst(allProducts) : staticPhones;
+  const trendingProducts = allProducts.length > 0 ? sortIphonesFirst(onlyCurrentPhones(withLocalProducts(allProducts, 'phones'))) : staticPhones;
+
+  const [heroSlide, setHeroSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setHeroSlide((s) => (s + 1) % HERO_SLIDES), HERO_SLIDE_MS);
+    return () => clearTimeout(timer);
+  }, [heroSlide]);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -99,112 +111,157 @@ const Home = () => {
 
   const visibleProducts = trendingProducts.slice(0, visibleCount);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setDirection(1);
-      setSlide((prev) => (prev + 1) % topHeroItems.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
-
-  const goTo = (idx) => { setDirection(idx > slide ? 1 : -1); setSlide(idx); };
-  const prev = () => { setDirection(-1); setSlide((s) => (s - 1 + topHeroItems.length) % topHeroItems.length); };
-  const next = () => { setDirection(1); setSlide((s) => (s + 1) % topHeroItems.length); };
-
-  const slideVariants = {
-    enter: (d) => ({ x: d > 0 ? '100%' : '-100%', opacity: 0 }),
-    center: { x: 0, opacity: 1 },
-    exit: (d) => ({ x: d > 0 ? '-100%' : '100%', opacity: 0 }),
-  };
-
   return (
     <div className="bg-white">
 
       {/* ══════════════════════════════════════════
-          TOP HERO  —  full-screen slider with the
-          words overlaid on top of the video
+          TOP HERO  —  two slides.
+          1: words left, product photo right
+          2: words left, woman photo right
       ══════════════════════════════════════════ */}
-      <section
-        className="relative overflow-hidden -mt-16"
-        style={{ height: 'calc(88vh + 4rem)', minHeight: 'calc(500px + 4rem)', background: HERO_BG }}
-      >
+      <section className="relative overflow-hidden bg-[#ececec]">
+        <div
+          className="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none"
+          style={{ transform: `translateX(-${heroSlide * 100}%)` }}
+        >
 
-        {/* ── FULL-BLEED SLIDER ── */}
-        <div className="absolute inset-0 overflow-hidden">
-          <AnimatePresence custom={direction} mode="wait">
-            <motion.div
-              key={slide}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.55, ease: 'easeInOut' }}
-              style={{
-                position: 'absolute', inset: 0, width: '100%', height: '100%',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-              }}
-            >
-              {topHeroItems[slide].type === 'video' ? (
-                <video
-                  src={topHeroItems[slide].src}
-                  autoPlay muted loop playsInline
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                />
-              ) : (
-                <img
-                  src={topHeroItems[slide].src}
-                  alt="HS Store"
-                  draggable="false"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                />
-              )}
-
-              {/* Vignette — softens top & bottom edges */}
-              <div className="absolute inset-0 pointer-events-none" style={{
-                background: 'linear-gradient(to bottom, rgba(19,17,28,0.5) 0%, transparent 20%, transparent 75%, rgba(31,21,9,0.7) 100%)',
-              }} />
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Arrows */}
-          <button onClick={prev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 flex items-center justify-center rounded-full bg-white/15 hover:bg-white/35 text-white backdrop-blur-sm transition-all">
-            <ChevronLeft size={20} />
-          </button>
-          <button onClick={next}
-            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 flex items-center justify-center rounded-full bg-white/15 hover:bg-white/35 text-white backdrop-blur-sm transition-all">
-            <ChevronRight size={20} />
-          </button>
-
-        </div>
-
-        {/* ── WORDS ON TOP OF THE VIDEO ── */}
-        <div className="hidden md:block absolute left-0 bottom-0 z-10 px-10 pb-14">
-          <h2 className="display-sm text-white mb-3">
-            The Future of<br />Mobile Is Here.
-          </h2>
-          <p className="body-sm text-gray-300 mb-7">
-            Top-tier smartphones.<br />Unbeatable prices.
-          </p>
-          <Link
-            to="/phones"
-            className="inline-flex items-center gap-2 caption-uppercase text-white bg-brand-orange px-6 py-3 hover:bg-orange-700 transition-colors rounded-full"
+          <div
+            inert={heroSlide !== 0}
+            className="w-full shrink-0 grid grid-cols-1 md:grid-cols-[1fr_auto] md:grid-rows-1 md:h-[88vh] md:min-h-[500px] overflow-hidden"
           >
-            Buy Now &rarr;
-          </Link>
-        </div>
 
-        <div className="hidden md:block absolute right-0 bottom-0 z-10 px-10 pb-14 text-right">
-          <p className="body-sm italic text-gray-300">
-            &ldquo;Experience<br />tomorrow,<br />today.&rdquo;
-          </p>
-        </div>
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                className="flex flex-col items-center justify-center text-center px-6 py-14 md:py-0"
+              >
+                <motion.h1 variants={itemVariants} className="display-md lg:display-lg xl:display-xl text-black mb-5">
+                  Style it.<br />Snap it.<br />Own it.
+                </motion.h1>
+                <motion.p variants={itemVariants} className="body-md text-black max-w-md mb-8">
+                  A phone that looks as good as you do. Genuine iPhone and Samsung
+                  flagships, backed by our 1-year store warranty.
+                </motion.p>
+                <motion.div variants={itemVariants} className="flex flex-wrap items-center justify-center gap-6">
+                  <Link
+                    to="/phones/iphone"
+                    className="button-text text-white bg-black px-8 py-3 rounded-full hover:bg-gray-800 transition-colors"
+                  >
+                    Shop iPhone
+                  </Link>
+                  <Link to="/phones/samsung" className="button-text text-black hover:underline underline-offset-4">
+                    Shop Samsung &rarr;
+                  </Link>
+                </motion.div>
+              </motion.div>
 
+              {/* Product photo */}
+              <img
+                src={heroImage}
+                alt="Woman posing with oversized iPhones in deep burgundy"
+                width="736"
+                height="1308"
+                fetchPriority="high"
+                draggable="false"
+                className="w-full h-auto md:w-auto md:h-full md:min-h-0 md:max-w-[50vw] md:object-cover md:mr-36"
+              />
+          </div>
+
+          <div
+            inert={heroSlide !== 1}
+            className="w-full shrink-0 grid grid-cols-1 grid-rows-[auto_1fr] md:grid-cols-[1.4fr_1fr] md:grid-rows-1 md:h-[88vh] md:min-h-[500px] overflow-hidden"
+          >
+            <div className="flex flex-col items-center justify-center text-center px-6 py-14 md:py-0">
+              <h2 className="display-md lg:display-lg xl:display-xl text-black mb-5">
+                Slip it in.<br />Stand out.
+              </h2>
+              <p className="body-md text-black max-w-md mb-8">
+                Colour you can carry and design you will want to show off. Your
+                next iPhone is waiting at HS Store.
+              </p>
+              <Link
+                to="/phones/iphone"
+                className="button-text text-white bg-black px-8 py-3 rounded-full hover:bg-gray-800 transition-colors"
+              >
+                Shop Now
+              </Link>
+            </div>
+
+            <div className="relative min-h-0">
+              <img
+                src={heroWoman}
+                alt="Woman holding an iPhone in a clear case"
+                draggable="false"
+                className="absolute inset-0 w-full h-full object-cover object-[center_30%]"
+              />
+            </div>
+          </div>
+
+        </div>
       </section>
       {/* ── END TOP HERO ── */}
 
 
+
+      {/* ══════════════════════════════════════════
+          FEATURE VIDEO SECTION
+      ══════════════════════════════════════════ */}
+      <section className="py-20 px-6 md:px-8 lg:px-12 bg-white">
+        <div className="max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-4 gap-12 items-center">
+          {/* Video (3/4 on large screens) */}
+          <div className="lg:col-span-3 rounded-2xl overflow-hidden shadow-2xl">
+            <video
+              preload="metadata"
+              src={featureVideo}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full min-h-[280px] h-auto object-cover"
+            />
+          </div>
+
+          {/* Text Content (1/4 on large screens) */}
+          <div className="lg:col-span-1 flex flex-col justify-center px-6 lg:px-0">
+            <h2 className="display-sm lg:display-md text-brand-dark mb-4">
+              The Feeling of Finding Exactly What You Need.
+            </h2>
+            <p className="body-sm text-black mb-6">
+              A sharper camera, a battery that keeps up, sound that fills the room. Tell us what matters to you, and we’ll help you find the one that fits your day.
+            </p>
+            <ul className="body-sm text-black space-y-3 mb-8">
+              <li><strong className="text-brand-dark">Phones:</strong> iPhone 17 and Galaxy S25 series.</li>
+              <li><strong className="text-brand-dark">Audio:</strong> JBL sound for home and on the go.</li>
+              <li><strong className="text-brand-dark">Tablets:</strong> iPad and Samsung Galaxy Tab.</li>
+            </ul>
+            <Link
+              to="/phones"
+              className="inline-flex items-center justify-center gap-2 caption-uppercase text-white bg-black px-6 py-4 hover:bg-gray-800 transition-colors rounded-full text-center"
+            >
+              Find Your Device &rarr;
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════
+          PHOTO STRIP  —  one row of uncropped photos
+          that scrolls sideways on every screen size.
+      ══════════════════════════════════════════ */}
+      <section className="flex items-start gap-2 overflow-x-auto my-12 md:my-20">
+        {stripPhotos.map((photo) => (
+          <img
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            className="block h-40 md:h-60 w-auto max-w-none shrink-0"
+          />
+        ))}
+      </section>
 
       {/* ══════════════════════════════════════════
           TRENDING PRODUCTS
@@ -232,7 +289,7 @@ const Home = () => {
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: (i % 4) * 0.07 }}
                 className={i >= 4 ? 'hidden sm:block' : ''}
               >
-                <ProductCard product={product} eager={i < 4} />
+                <ProductCard product={product} eager={i < 4} plain hideStorage />
               </motion.div>
             ))}
           </motion.div>
@@ -243,45 +300,45 @@ const Home = () => {
               {visibleCount < trendingProducts.length && (
                 <button
                   onClick={() => setVisibleCount((c) => Math.min(c + STEP_SIZE, trendingProducts.length))}
-                  className="group flex flex-col items-center gap-2.5"
+                  className="group w-24 py-3 flex flex-col items-center gap-1 rounded-2xl bg-black/90 bg-linear-to-b from-white/30 via-white/5 to-transparent backdrop-blur-xl border border-white/30 shadow-xl shadow-black/30 ring-1 ring-black/80 hover:bg-black transition-colors"
                 >
-                  <span className="w-14 h-14 rounded-full navbar-glass shadow-lg flex flex-col items-center justify-center overflow-hidden group-hover:bg-white/60 transition-colors">
+                  <span className="h-8 flex flex-col items-center justify-center">
                     <motion.span
                       animate={{ y: [0, 5, 0] }}
                       transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
                     >
-                      <ChevronDown size={14} className="text-black -mb-2.5" />
+                      <ChevronDown size={14} className="text-white -mb-2.5" />
                     </motion.span>
                     <motion.span
                       animate={{ y: [0, 5, 0] }}
                       transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
                     >
-                      <ChevronDown size={14} className="text-black" />
+                      <ChevronDown size={14} className="text-white" />
                     </motion.span>
                   </span>
-                  <span className="caption-uppercase text-black">More</span>
+                  <span className="caption-uppercase text-white">More</span>
                 </button>
               )}
               {visibleCount > INITIAL_PRODUCTS && (
                 <button
                   onClick={() => setVisibleCount(INITIAL_PRODUCTS)}
-                  className="group flex flex-col items-center gap-2.5"
+                  className="group w-24 py-3 flex flex-col items-center gap-1 rounded-2xl bg-black/90 bg-linear-to-b from-white/30 via-white/5 to-transparent backdrop-blur-xl border border-white/30 shadow-xl shadow-black/30 ring-1 ring-black/80 hover:bg-black transition-colors"
                 >
-                  <span className="w-14 h-14 rounded-full navbar-glass shadow-lg flex flex-col items-center justify-center overflow-hidden group-hover:bg-white/60 transition-colors">
+                  <span className="h-8 flex flex-col items-center justify-center">
                     <motion.span
                       animate={{ y: [0, -5, 0] }}
                       transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
                     >
-                      <ChevronUp size={14} className="text-black" />
+                      <ChevronUp size={14} className="text-white" />
                     </motion.span>
                     <motion.span
                       animate={{ y: [0, -5, 0] }}
                       transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
                     >
-                      <ChevronUp size={14} className="text-black -mt-2.5" />
+                      <ChevronUp size={14} className="text-white -mt-2.5" />
                     </motion.span>
                   </span>
-                  <span className="caption-uppercase text-black">Less</span>
+                  <span className="caption-uppercase text-white">Less</span>
                 </button>
               )}
             </div>
@@ -292,19 +349,17 @@ const Home = () => {
 
       {/* ══════════════════════════════════════════
           WHY CHOOSE US  —  3 info cards
-          Icons from react-icons/fi (Feather Icons)
-          No borders, no emoji, no photo
+          No borders, no icons, no photo
       ══════════════════════════════════════════ */}
-      <section className="pt-4 md:pt-8 pb-8 md:pb-12 px-6 md:px-12 lg:px-24 bg-brand-orange">
+      <section className="pt-4 md:pt-8 pb-8 md:pb-12 px-6 md:px-12 lg:px-24 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
 
           {/* Fast Delivery */}
           <motion.div
             whileHover={cardBounce.whileHover}
             transition={cardBounce.transition}
-            className="flex flex-col items-center text-center rounded-2xl p-8 bg-white cursor-default"
+            className="flex flex-col items-center text-center rounded-2xl p-8 bg-[#ececec] cursor-default"
           >
-            <Truck size={32} strokeWidth={1.25} className="text-black mb-6" />
             <h3 className="title-md text-black mb-2">Fast Delivery</h3>
             <p className="body-sm text-black">
               Free shipping on all orders over Tshs&nbsp;1,000,000 across Tanzania.
@@ -315,9 +370,8 @@ const Home = () => {
           <motion.div
             whileHover={cardBounce.whileHover}
             transition={cardBounce.transition}
-            className="flex flex-col items-center text-center rounded-2xl p-8 bg-white cursor-default"
+            className="flex flex-col items-center text-center rounded-2xl p-8 bg-[#ececec] cursor-default"
           >
-            <Lock size={32} strokeWidth={1.25} className="text-black mb-6" />
             <h3 className="title-md text-black mb-2">Secure Payments</h3>
             <p className="body-sm text-black">
               Mobile money and bank transfers accepted — fully encrypted and safe.
@@ -328,9 +382,8 @@ const Home = () => {
           <motion.div
             whileHover={cardBounce.whileHover}
             transition={cardBounce.transition}
-            className="flex flex-col items-center text-center rounded-2xl p-8 bg-white cursor-default"
+            className="flex flex-col items-center text-center rounded-2xl p-8 bg-[#ececec] cursor-default"
           >
-            <Award size={32} strokeWidth={1.25} className="text-black mb-6" />
             <h3 className="title-md text-black mb-2">Quality Guarantee</h3>
             <p className="body-sm text-black">
               Every product comes with a 1-year store warranty and genuine authenticity.
@@ -345,62 +398,23 @@ const Home = () => {
       <Hero />
 
       {/* ══════════════════════════════════════════
-          FEATURE VIDEO SECTION
-      ══════════════════════════════════════════ */}
-      <section className="pt-44 pb-20 md:pt-56 md:pb-20 px-6 md:px-8 lg:px-12 bg-white">
-        <div className="max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-4 gap-12 items-center">
-          {/* Video (3/4 on large screens) */}
-          <div className="lg:col-span-3 rounded-2xl overflow-hidden shadow-2xl">
-            <video
-              preload="metadata"
-              src={featureVideo}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="w-full min-h-[280px] h-auto object-cover"
-            />
-          </div>
-
-          {/* Text Content (1/4 on large screens) */}
-          <div className="lg:col-span-1 flex flex-col justify-center px-6 lg:px-0">
-            <h2 className="display-sm lg:display-md text-brand-dark mb-4">
-              The Feeling of Finding Exactly What You Need.
-            </h2>
-            <p className="body-sm text-black mb-6">
-              From the latest iPhones, Pixels, and Samsung flagships to high-performance laptops and premium headphones—we’ve got your upgrade waiting.
-            </p>
-            <ul className="body-sm text-black space-y-3 mb-8">
-              <li><strong className="text-brand-dark">Phones:</strong> iPhone, Google Pixel, Samsung Galaxy.</li>
-              <li><strong className="text-brand-dark">Gear:</strong> Premium Laptops & Immersive Headphones.</li>
-              <li><strong className="text-brand-dark">Extras:</strong> Protective covers, fast chargers, and more</li>
-            </ul>
-            <Link
-              to="/phones"
-              className="inline-flex items-center justify-center gap-2 caption-uppercase text-white bg-black px-6 py-4 hover:bg-gray-800 transition-colors rounded-full text-center"
-            >
-              Explore the Collection &rarr;
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          EXPLORE HS STORE — 4 portrait video cards
+          WHY HS STORE — service words on the left, 4 portrait video cards
       ══════════════════════════════════════════ */}
       <section className="py-20 px-6 md:px-12 lg:px-24 bg-gray-50 overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="display-sm md:display-md text-brand-dark max-w-2xl mx-auto">
-              Every device on HS Store carries a{' '}
-              <span
-                className="italic font-normal text-brand-orange"
-                style={{ fontFamily: "'Playfair Display', serif" }}
-              >
-                story worth discovering
-              </span>
-              .
+          <div className="mb-12 max-w-2xl text-left">
+            <h2 className="display-md md:display-lg text-brand-dark mb-4">
+              Why HS Store?
             </h2>
+            <p className="title-md text-black mb-3">
+              Good phones are only half of it. The service is the other half.
+            </p>
+            <p className="body-md text-black">
+              Every device is genuine and carries our 1-year store warranty. Pay
+              by mobile money or bank transfer, get free shipping on orders over
+              Tshs&nbsp;1,000,000, and talk to a real person on WhatsApp before
+              and after you buy.
+            </p>
           </div>
 
           <motion.div

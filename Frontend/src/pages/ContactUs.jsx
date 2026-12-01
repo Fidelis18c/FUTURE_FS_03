@@ -41,7 +41,7 @@ const ContactUs = () => {
     <div className="bg-white">
 
       {/* Hero Video */}
-      <section className="relative w-full -mt-16" style={{ height: 'calc(100vh + 4rem)' }}>
+      <section className="relative w-full -mt-12" style={{ height: 'calc(100vh + 3rem)' }}>
         <video
           src={contactHeroVideo}
           autoPlay
