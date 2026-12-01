@@ -260,7 +260,7 @@ const Home = () => {
             width={photo.width}
             height={photo.height}
             loading="lazy"
-            className="block h-40 md:h-60 w-auto max-w-none shrink-0"
+            className="block h-32 md:h-48 w-auto max-w-none shrink-0"
           />
         ))}
       </section>
@@ -270,6 +270,9 @@ const Home = () => {
       ══════════════════════════════════════════ */}
       <section className="py-20 px-6 md:px-12 lg:px-24 bg-white">
         <div className="max-w-7xl mx-auto">
+          <h2 className="display-sm md:display-md text-brand-dark mb-8 md:mb-10">
+            Shop Our Phones
+          </h2>
           <motion.div
             key={visibleCount}
             variants={containerVariants}
