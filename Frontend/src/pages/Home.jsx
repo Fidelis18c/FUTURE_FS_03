@@ -37,19 +37,6 @@ const exploreCards = [
   { title: 'Support Center', video: supportCenterVideo, poster: supportCenterPoster },
 ];
 
-// One edge-to-edge row of photos under the feature video.
-const stripPhotos = [
-  { src: '/strip/iphone-pair.webp', alt: 'iPhone and foldable iPhone Duo', width: 676, height: 600 },
-  { src: '/strip/duo.webp', alt: 'Hands holding an iPhone Duo', width: 779, height: 513 },
-  { src: '/strip/iphone-watch.webp', alt: 'iPhone camera screen beside an Apple Watch', width: 521, height: 600 },
-  { src: '/strip/iphone18.webp', alt: 'Burgundy iPhone close-up', width: 372, height: 395 },
-  { src: '/strip/samsung.webp', alt: 'Samsung Galaxy phones in four colors', width: 1023, height: 600 },
-  { src: '/strip/pixel.webp', alt: 'Google Pixel phone', width: 499, height: 600 },
-  { src: '/strip/airpods.webp', alt: 'AirPods', width: 638, height: 426 },
-  { src: '/strip/macbook.webp', alt: 'Hand holding a MacBook', width: 664, height: 600 },
-  { src: '/strip/ipads.webp', alt: 'iPads in several colors', width: 513, height: 600 },
-];
-
 // Shown instantly while the live API loads, so the grid never sits empty.
 const staticPhones = sortIphonesFirst(onlyCurrentPhones(productsData.filter((p) => p.category === 'phones')));
 
@@ -246,24 +233,6 @@ const Home = () => {
             </Link>
           </div>
         </div>
-      </section>
-
-      {/* ══════════════════════════════════════════
-          PHOTO STRIP  —  one row of uncropped photos
-          that scrolls sideways on every screen size.
-      ══════════════════════════════════════════ */}
-      <section className="flex items-start gap-2 overflow-x-auto my-12 md:my-20">
-        {stripPhotos.map((photo) => (
-          <img
-            key={photo.src}
-            src={photo.src}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            loading="lazy"
-            className="block h-32 md:h-48 w-auto max-w-none shrink-0"
-          />
-        ))}
       </section>
 
       {/* ══════════════════════════════════════════
