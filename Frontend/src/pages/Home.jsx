@@ -121,19 +121,19 @@ const Home = () => {
 
           <div
             inert={heroSlide !== 0}
-            className="w-full shrink-0 grid grid-cols-1 md:grid-cols-[1fr_auto] md:grid-rows-1 md:h-[88vh] md:min-h-[500px] overflow-hidden"
+            className="w-full shrink-0 grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] h-[calc(100svh-3rem)] md:grid-cols-[1fr_auto] md:grid-rows-1 md:h-[88vh] md:min-h-[500px] overflow-hidden"
           >
 
               <motion.div
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
-                className="flex flex-col items-center justify-center text-center px-6 py-14 md:py-0"
+                className="flex flex-col items-center justify-center text-center px-6 pt-6 pb-2 md:py-0"
               >
-                <motion.h1 variants={itemVariants} className="display-md lg:display-lg xl:display-xl text-black mb-5">
+                <motion.h1 variants={itemVariants} className="display-md lg:display-lg xl:display-xl text-black mb-2 md:mb-5">
                   Style it.<br />Snap it.<br />Own it.
                 </motion.h1>
-                <motion.p variants={itemVariants} className="body-md text-black max-w-md mb-8">
+                <motion.p variants={itemVariants} className="body-md text-black max-w-md mb-4 md:mb-8">
                   A phone that looks as good as you do. Genuine iPhone and Samsung
                   flagships, backed by our 1-year store warranty.
                 </motion.p>
@@ -158,19 +158,19 @@ const Home = () => {
                 height="1308"
                 fetchPriority="high"
                 draggable="false"
-                className="w-full h-auto md:w-auto md:h-full md:min-h-0 md:max-w-[50vw] md:object-cover md:mr-36"
+                className="w-full h-full min-h-0 object-contain object-bottom md:w-auto md:max-w-[50vw] md:object-cover md:mr-36"
               />
           </div>
 
           <div
             inert={heroSlide !== 1}
-            className="w-full shrink-0 grid grid-cols-1 grid-rows-[auto_1fr] md:grid-cols-[1.4fr_1fr] md:grid-rows-1 md:h-[88vh] md:min-h-[500px] overflow-hidden"
+            className="w-full shrink-0 grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] h-[calc(100svh-3rem)] md:grid-cols-[1.4fr_1fr] md:grid-rows-1 md:h-[88vh] md:min-h-[500px] overflow-hidden"
           >
-            <div className="flex flex-col items-center justify-center text-center px-6 py-14 md:py-0">
-              <h2 className="display-md lg:display-lg xl:display-xl text-black mb-5">
+            <div className="flex flex-col items-center justify-center text-center px-6 pt-6 pb-2 md:py-0">
+              <h2 className="display-md lg:display-lg xl:display-xl text-black mb-2 md:mb-5">
                 Slip it in.<br />Stand out.
               </h2>
-              <p className="body-md text-black max-w-md mb-8">
+              <p className="body-md text-black max-w-md mb-4 md:mb-8">
                 Colour you can carry and design you will want to show off. Your
                 next iPhone is waiting at HS Store.
               </p>
