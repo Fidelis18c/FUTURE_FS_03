@@ -12,7 +12,13 @@ export const useCart = () => {
 
 export const CartProvider = ({ children }) => {
   const { user, token } = useAuth();
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('hs_cart')) || [];
+    } catch {
+      return [];
+    }
+  });
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [cartLoading, setCartLoading] = useState(false);
 
@@ -103,9 +109,10 @@ export const CartProvider = ({ children }) => {
 
   // --- Sync cart to localStorage whenever cart state updates ---
   useEffect(() => {
-    if (cart.length > 0) {
-      localStorage.setItem('hs_cart', JSON.stringify(cart));
-    }
+    // Items already saved in the account (they have a cartItemId) must not be kept
+    // locally, or they get re-added to the account on every reload/login.
+    // Saving an empty list too, so removed items do not come back.
+    localStorage.setItem('hs_cart', JSON.stringify(cart.filter((i) => !i.cartItemId)));
   }, [cart]);
 
   // --- Add to cart ---
